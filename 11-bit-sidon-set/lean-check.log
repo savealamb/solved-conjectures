@@ -1,0 +1,13 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+'Sidon11.global_upper_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon11.witness_has_no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon11.exists_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon11.upper_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon11.Sections.section30' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Sidon11.Sections.section20' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Sidon11.Sections.coset_filter' depends on axioms: [propext]
+'Sidon11.Layers.free_iff_layer_tests' depends on axioms: [propext]
+'Sidon11.Geometry.frame_preserves_collisions' depends on axioms: [propext, Quot.sound]
+'Sidon11.Geometry.packed_collision' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Sidon11.Class24.mask_exact' depends on axioms: [propext]
+'Sidon11.Class24.no_anchored_nine' depends on axioms: [propext, Quot.sound, Lean.ofReduceBool]

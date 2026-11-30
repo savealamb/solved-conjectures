@@ -1,0 +1,8 @@
+SHA-256 of sidon_eleven_cases.tsv (exact file)
+b41a46b5ce6a1dd83d32fe1b490a55e24ef299708bc012c9915ce3994d935678
+
+Merkle root of its 1,674 data rows (RFC 6962 tree, encoding in README.md)
+1dae0e2469cacd8ffa5fa096875d69905dd524e558a35a216510c858b8b032a5
+
+SHA-256 of the decompressed affine-map certificate
+00d459bc3385c8aa1b24e5feb30ec3074d872095a0e27b875c3f58a75c8c8b8d
