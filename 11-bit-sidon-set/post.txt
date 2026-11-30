@@ -1,0 +1,1 @@
+Czerwinski and Pott reported that 48 to 58 points might fit in an 11-bit Sidon set. We checked all 1,674 cases for a set of 49 and ruled each one out. That puts the maximum at 48. Proof, data, and roots: https://github.com/savealamb/solved-conjectures/tree/main/11-bit-sidon-set
