@@ -24,7 +24,7 @@ In dimension $d$, any affinely spanning set contains an affine basis. Send this 
 
 For a list of $k$ points, the values of all affine binary functions on the list form a binary code of dimension $d+1$. Two spanning point lists are affinely equivalent exactly when a coordinate permutation identifies these codes. In fact, the augmented point matrices have the same row space after permutation, and the change of row basis preserves the constant-one affine function. It therefore induces an affine change of point coordinates.
 
-To identify equal classes, form a colored incidence graph of the $k$ points and the supports of codewords. Take all nonzero words through the first Hamming weight that spans the code. This choice is invariant under coordinate permutations, and the selected words recover the full code. A color-preserving isomorphism of these graphs is therefore sufficient and necessary. The program uses nauty for canonical labeling. A second construction using the orthogonal code of affine dependencies gave **byte-identical point representatives at every size** in both dimensions. [Catalogue generator](sidon_direct_catalogue.py)
+To identify equal classes, form a colored incidence graph of the $k$ points and the supports of codewords. Take all nonzero words through the first Hamming weight that spans the code. This choice is invariant under coordinate permutations, and the selected words recover the full code. A color-preserving isomorphism of these graphs is therefore sufficient and necessary. The program uses nauty for canonical labeling. A second construction using the orthogonal code of affine dependencies gave **byte-identical point representatives at every size** in both dimensions. [Catalogue generator](verification/sidon_direct_catalogue.py)
 
 In dimension eight the affinely spanning catalogue ends with one size-18 class and no size-19 class. A size-19 set could not have affine dimension at most seven because its 171 distinct nonzero pair XORs would have only 127 available values. Consequently every nine-dimensional section of size at least 20 must span its nine-space. The dimension-nine catalogue runs through size 25, where it becomes empty.
 
@@ -68,8 +68,8 @@ When generating $B$ or $C$, a necessary further test uses the maximality of $M$.
 
 Two implementations perform these terminal checks:
 
-- The first generator translates an endpoint of a numerically smallest pair XOR to zero. One of its two endpoint translations has the least possible third coordinate, giving the orientation used by the search. The first checker indexes layer shapes by internal differences, computes the domain of $D$ with XOR-translated bitsets and exhausts additions while updating its difference set. [Generator](sidon_layer_search.c) · [Completion checker](sidon_two_cosets.c)
-- The second generator chooses a character, translates the larger half of the layer to contain zero and retains a least translate of that half. It enumerates increasing coordinates and checks new differences directly. The second checker compares candidate shape pairs directly, computes the domain of $D$ by testing membership in translates of $A+B$, enumerates cliques for the fixed forbidden differences and checks the internal pair sums at their leaves. Its choice of translation representatives can give different raw pair counts. [Generator](sidon_layer_independent.c) · [Completion checker](sidon_third_check.c)
+- The first generator translates an endpoint of a numerically smallest pair XOR to zero. One of its two endpoint translations has the least possible third coordinate, giving the orientation used by the search. The first checker indexes layer shapes by internal differences, computes the domain of $D$ with XOR-translated bitsets and exhausts additions while updating its difference set. [Generator](verification/sidon_layer_search.c) · [Completion checker](verification/sidon_two_cosets.c)
+- The second generator chooses a character, translates the larger half of the layer to contain zero and retains a least translate of that half. It enumerates increasing coordinates and checks new differences directly. The second checker compares candidate shape pairs directly, computes the domain of $D$ by testing membership in translates of $A+B$, enumerates cliques for the fixed forbidden differences and checks the internal pair sums at their leaves. Its choice of translation representatives can give different raw pair counts. [Generator](verification/sidon_layer_independent.c) · [Completion checker](verification/sidon_third_check.c)
 
 The case ledger records the exact coordinates tested, a SHA-256 digest of the canonically labeled graph, the single-layer size bound returned by the search and the number of compatible pairs of shapes examined. The verifier compares the **full canonical graphs** of the recorded and freshly generated catalogues before using a supplied ledger. Raw counts differ between implementations because their translation conventions can enumerate different representatives. A compatible pair here passes the internal-difference check; each still requires a suitable third layer.
 
@@ -81,11 +81,11 @@ The case ledger records the exact coordinates tested, a SHA-256 digest of the ca
 | 23 | 8 | 3 | 2 | 0 |
 | 24 | 1 | 0 | 0 | 0 |
 
-Since every hypothetical 49-point set must have a largest section in this table, these exclusions prove the upper bound of 48. [Case ledger](sidon_eleven_cases.tsv)
+Since every hypothetical 49-point set must have a largest section in this table, these exclusions prove the upper bound of 48. [Case ledger](verification/sidon_eleven_cases.tsv)
 
 ## 4. Lower-bound witness and coding interpretation
 
-The explicit 48-point set includes zero and all eleven binary unit vectors. Direct enumeration gives 1,128 distinct nonzero pair XORs, one for each unordered pair. Both completion implementations were also given a 21-point section of the known example and recovered 48-point completions checked against the same count. [Witness](sidon_neighborhood.py)
+The explicit 48-point set includes zero and all eleven binary unit vectors. Direct enumeration gives 1,128 distinct nonzero pair XORs, one for each unordered pair. Both completion implementations were also given a 21-point section of the known example and recovered 48-point completions checked against the same count. [Witness](verification/sidon_neighborhood.py)
 
 After translation to include zero, the other points of a Sidon set give binary parity-check columns with no dependence of weight at most four. A hypothetical 49-point set would have affine dimension eleven, since its 1,176 distinct nonzero pair XORs exceed the 1,023 available in ten dimensions. Conversely, the parity-check columns of a code with minimum distance at least five, together with zero, are Sidon. To obtain a binary linear code with parameters $[48,37,4]$, append the column 7 to the 47 nonzero columns of the 48-point witness. The eleven unit columns give rank eleven. The column 7 is absent from the 1,128 pair XORs, so the code has no dependence of weight at most three. The four columns 1, 2, 4 and 7 give a dependence of weight four.
 
@@ -111,7 +111,8 @@ assert len(sums) == 1128 and 0 not in sums and 7 not in sums
 The recorded run used Python 3.14.4, GCC 15.2.0 and nauty 2.9.3 in sparse canonical-labeling mode. With Python 3, a GCC- or Clang-compatible C compiler, and `nauty-labelg` on the path, run
 
 ```sh
+cd verification
 python3 verify_sidon_eleven.py --jobs 4 --cases sidon_eleven_cases.tsv
 ```
 
-The verifier rebuilds the catalogues, checks the 48-point controls, reruns both implementations, and compares the per-class counts to the ledger. The ledger digests use the nauty version and mode above. Omitting `--cases` runs the search on the freshly generated representatives without requiring identical historical digests. Use Python with assertions enabled. This is a computational proof checked locally. Independent external reproduction and peer review are outstanding. [Verifier](verify_sidon_eleven.py)
+The verifier rebuilds the catalogues, checks the 48-point controls, reruns both implementations, and compares the per-class counts to the ledger. The ledger digests use the nauty version and mode above. Omitting `--cases` runs the search on the freshly generated representatives without requiring identical historical digests. Use Python with assertions enabled. This is a computational proof checked locally. Independent external reproduction and peer review are outstanding. [Verifier](verification/verify_sidon_eleven.py)
